@@ -35,20 +35,17 @@ const ProductRenamer = () => {
             const data = await response.json();
 
             if (data.success) {
-                console.log('this is success');
                 showMessage(`✅ ${data.updatedCount} product(s) updated successfully!`, "success");
             } else {
-                console.log('this is success not 1');
                 showMessage("❌ No products found with that title!", "warning");
             }
             } catch (error) {
-                console.log('this is success not 2');
                 showMessage("❌ Something went wrong!", "warning");
             }
     };
 
     return (
-        <AppProvider i18n={{}}>
+        <AppProvider i18={{}}>
             <Page title="Product Renamer">
                 <Card>
                     <FormLayout>
