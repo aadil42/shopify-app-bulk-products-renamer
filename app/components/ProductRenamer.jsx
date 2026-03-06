@@ -9,12 +9,14 @@ const ProductRenamer = () => {
     const [oldTitle, setOldTitle] = useState("");
     const [newTitle, setNewTitle] = useState("");
     const [message, setMessage] = useState(null);
-    
-    const showMessage = (msg) => {
+    const [msgTone, setMsgTone] = useState("");
+
+    const showMessage = (msg, tone) => {
         setMessage(msg);
-        // setTimeout(() => {
-        //     setMessage(null);
-        // }, 3000);
+        setMsgTone(tone);
+        setTimeout(() => {
+            setMessage(null);
+        }, 5000);
     }
     const handleUpdate = async () => {
 
@@ -33,17 +35,20 @@ const ProductRenamer = () => {
             const data = await response.json();
 
             if (data.success) {
-                showMessage(`✅ ${data.updatedCount} product(s) updated successfully!`);
+                console.log('this is success');
+                showMessage(`✅ ${data.updatedCount} product(s) updated successfully!`, "success");
             } else {
-                showMessage("❌ No products found with that title!");
+                console.log('this is success not 1');
+                showMessage("❌ No products found with that title!", "warning");
             }
             } catch (error) {
-                showMessage("❌ Something went wrong!");
+                console.log('this is success not 2');
+                showMessage("❌ Something went wrong!", "warning");
             }
     };
 
     return (
-        <AppProvider i18={{}}>
+        <AppProvider i18n={{}}>
             <Page title="Product Renamer">
                 <Card>
                     <FormLayout>
@@ -61,11 +66,12 @@ const ProductRenamer = () => {
                         onClick={handleUpdate}
                         />
                         {message && 
-                         <Banner 
-                            onDismiss={() => setMessage(null)}
+                         <s-banner 
+                            heading="Message"
+                            tone={msgTone}
                          >
                             {message}
-                        </Banner>
+                        </s-banner>
                         }
                     </FormLayout>
                 </Card>
